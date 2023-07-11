@@ -1,6 +1,8 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Auth\AuthController;
+use GuzzleHttp\Middleware;
 
 /*
 |--------------------------------------------------------------------------
@@ -13,6 +15,24 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
+// Route::get('/home', function () {
+//     return view('home');
+// });
+
+Route::redirect('/', 'login');
+// Route::get('home', function () {
+//     return view('welcome');
+// });
+
+Route::group(['middleware' => ['guest']], function(){
+    Route::get('login', [AuthController::class, 'login'])->name('login');
+    Route::get('connect', [AuthController::class, 'connect'])->name('connect');
 });
+
+Route::group(['middleware' => ['MsGraphAuthenticated']], function(){
+    Route::get('proyectos', function () {
+        return view('auth.proyectos');
+    });
+    Route::get('logout', [AuthController::class, 'logout'])->name('logout');
+});
+
