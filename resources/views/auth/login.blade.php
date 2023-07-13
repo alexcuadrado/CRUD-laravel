@@ -1,6 +1,130 @@
-<div>
-    <p>We use Microsoft 365 for accessing your account.</p>
-    <p>Click the button below to get started.</p>
-</div>
+<!DOCTYPE html>
+<html lang="en">
+{{-- route('connect') --}}
+<head>
+    <meta charset="UTF-8">
+    <title>Món Clínic Barcelona - Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap-grid.min.css" rel="stylesheet" integrity="sha384-KK94CHFLLe+nY2dmCWGMq91rCGa5gtU4mk92HdvYe+M/SXH301p5ILy+dN9+nJOZ" crossorigin="anonymous">
+    <link rel="stylesheet" href="/css/bootstrap-grid.min.css">
+    <link rel="stylesheet" href="/css/login.css">
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+</head>
 
-<p><a href="{{ route('connect') }}">Login with your Microsoft Account</a></p>
+<body>
+    <div class="container row">
+        <div class="col-0 col-sm-0 col-md-1 col-lg-3 col-xl-3 col-xxl-4">
+        </div>
+        <div class="col-12 col-sm-12 col-md-10 col-lg-6 col-xl-6 col-xxl-4 login" style="text-align: center;">
+            <svg class="intro-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1188.1 420.8">
+                <defs>
+                    <style>.a{fill:#184887;}.b{fill:#88d2e4;}</style>
+                </defs>
+                <g transform="translate(-366 -329.6)">
+                    <path class="a" d="M945.6,521.1h-20V447.4l-25.5,59.4H878.2l-25.6-59.4v73.7H832.7V413.5h26.4l30,69.7,30-69.7h26.5Z" />
+                    <path class="a" d="M1037.7,481.5c0,21.8-14.1,40.9-38.8,40.9-24.8,0-38.8-19.1-38.8-40.9s13.9-41,38.8-41c24.7,0,38.8,19.3,38.8,41m-38.8,22.9c13,0,19.5-10.3,19.5-22.8s-6.4-23-19.5-23c-13,0-19.5,10.4-19.5,23s6.5,22.8,19.5,22.8M1013,398.5l10.9,11.8c-8.3,9.2-20.7,17.8-32,22.7L985,422.3c11.2-6.9,22.1-16.6,28-23.8" />
+                    <path class="a" d="M1066.7,442.5l2.1,10.1c4.7-7.8,12.3-12.1,23-12.1,14.1,0,26,8.7,26,27.3v53.3h-19V473c0-9.3-5.4-14.4-13.3-14.4-8.9,0-15.8,6.3-15.8,17v45.5h-18.8V442.5h15.8Z" />
+                    <path class="a" d="M1223.9,430.5c-16.2,0-30.8,11.5-30.8,36.8,0,25.9,14.9,36.6,30.8,36.6,13.5,0,25-7.7,28.3-20.8l17.9,7.7c-6.7,21.1-25.9,32.8-47.2,32.8-26.2,0-50.5-17.5-50.5-55.8,0-38.8,25.9-56.5,51.8-56.5,19.9,0,37.2,10.3,42.6,29.6l-18.7,6c-2.7-10.4-12.1-16.4-24.2-16.4" />
+                    <path class="a" d="M1281.4,498.9V411.3h18.8v84.1c0,7.5,3.8,10.1,8.7,10.1a19.341,19.341,0,0,0,5.2-.8V520a36.351,36.351,0,0,1-12.1,2.5c-11.2-.1-20.6-7-20.6-23.6" />
+                    <path class="a" d="M1345.2,398.5l10.9,11.8c-8.3,9.2-20.7,17.8-32,22.7l-6.9-10.7c11.1-6.9,22-16.6,28-23.8m-2,122.6h-19V442.5h19Z" />
+                    <path class="a" d="M1377.3,442.5l2.1,10.1c4.7-7.8,12.3-12.1,23-12.1,14.1,0,26,8.7,26,27.3v53.3h-19V473c0-9.3-5.4-14.4-13.3-14.4-8.9,0-15.8,6.3-15.8,17v45.5h-18.8V442.5h15.8Z" />
+                    <path class="a" d="M1454.9,407.1c7.5,0,12.9,5.4,12.9,12.7a12.8,12.8,0,0,1-25.6,0c-.1-7.3,5.3-12.7,12.7-12.7m-9.5,91.8V442.5h19v52.8c0,7.4,3.8,10.1,8.9,10.1a20.549,20.549,0,0,0,5.1-.8V520a36.351,36.351,0,0,1-12.1,2.5c-11.4-.1-20.9-7.1-20.9-23.6" />
+                    <path class="a" d="M1521.4,458.6c-11.2,0-19,8-19,23,0,15.2,8,22.7,19.2,22.7,8.3,0,13.6-4,17-12l15.5,7.1c-5.8,15.3-19,23.1-34,23.1-19.3,0-36.9-12.9-36.9-40.4,0-27.9,18.1-41.5,38.4-41.5,13.3,0,27.4,6.1,32.3,24.7l-16.4,6.3c-2.3-9.1-8.3-13-16.1-13" />
+                    <path class="a" d="M908.7,586.8a23.7,23.7,0,0,1-13.6,21.8c12.9,4,19.3,14.5,19.3,25.7,0,15.5-12.7,32.3-36.9,32.3H832.8V559h43.5c22.5,0,32.4,14.3,32.4,27.8m-33.8,15.6c8.9,0,13.3-6.6,13.3-12.7,0-6.3-4.4-12.6-13.5-12.6H852.6v25.3Zm3,45.9c10.4,0,15.8-7.5,15.8-14.7,0-7.4-5.4-14.6-16.1-14.6h-25v29.3Z" />
+                    <path class="a" d="M1001.7,666.6H985.8l-2.6-12.4c-4.3,9.5-13.2,13.8-23.7,13.8-23.9,0-33.7-20.2-33.7-41,0-23.4,12.6-40.9,34-40.9,9.8,0,17.8,3.8,22.7,12.3l3.4-10.3h15.9v78.5ZM963.8,650c12.7,0,19-9.8,19-23,0-12.9-6.3-22.8-19-22.8-12.6,0-18.7,9.8-18.7,23.3,0,13,5.9,22.5,18.7,22.5" />
+                    <path class="a" d="M1035,588l2.1,10.1c3.4-6.9,9.5-11,17.9-11a31.5,31.5,0,0,1,7.2.9v18.4a25.913,25.913,0,0,0-8.3-1.5c-8.6,0-15.9,5.7-15.9,18.1v43.7h-18.8V588Z" />
+                    <path class="a" d="M1105.6,604.1c-11.2,0-19,8-19,23,0,15.2,8,22.7,19.2,22.7,8.3,0,13.6-4,17-11.9l15.5,7c-5.8,15.3-19,23.1-34,23.1-19.3,0-36.9-12.9-36.9-40.4,0-27.9,18.1-41.5,38.4-41.5,13.3,0,27.4,6.1,32.3,24.7l-16.4,6.3c-2.4-9-8.3-13-16.1-13" />
+                    <path class="a" d="M1163.4,632.7c2,12.7,10,17.6,19.9,17.6,8.1,0,13.9-3.4,18.1-10.1l13.6,9.5a38.4,38.4,0,0,1-33.2,18.2c-19.6,0-37.1-13.2-37.1-40.6,0-27.3,17.6-41.4,37.2-41.4,17.5,0,33.4,10.9,33.4,36.3v10.4h-51.9Zm33.7-13.3c0-11-6-16.7-15.2-16.7-9.5,0-16.4,5.7-18.4,16.7Z" />
+                    <path class="a" d="M1228.3,644.4V556.8h18.8v84.1c0,7.5,3.8,10.1,8.7,10.1a19.341,19.341,0,0,0,5.2-.8v15.3a36.351,36.351,0,0,1-12.1,2.5c-11.2-.1-20.6-6.9-20.6-23.6" />
+                    <path class="a" d="M1342.7,627c0,21.7-14.1,40.9-38.8,40.9-24.8,0-38.8-19.1-38.8-40.9s13.9-41,38.8-41c24.7,0,38.8,19.3,38.8,41M1304,649.9c13,0,19.5-10.3,19.5-22.8s-6.4-23-19.5-23c-13,0-19.5,10.4-19.5,23s6.4,22.8,19.5,22.8" />
+                    <path class="a" d="M1371.1,588l2.1,10.1c4.7-7.8,12.3-12.1,23-12.1,14.1,0,26,8.7,26,27.3v53.3h-19V618.5c0-9.3-5.4-14.4-13.3-14.4-8.9,0-15.8,6.3-15.8,17v45.5h-18.8V588Z" />
+                    <path class="a" d="M1511.2,666.6h-15.9l-2.6-12.4c-4.3,9.5-13.2,13.8-23.7,13.8-23.9,0-33.7-20.2-33.7-41,0-23.4,12.6-40.9,34-40.9,9.8,0,17.8,3.8,22.7,12.3l3.4-10.3h15.9v78.5Zm-38-16.6c12.7,0,19-9.8,19-23,0-12.9-6.3-22.8-19-22.8-12.6,0-18.7,9.8-18.7,23.3.1,13,6,22.5,18.7,22.5" />
+                    <path class="a" d="M712.2,675.8A192.22,192.22,0,0,1,501.6,717a190.019,190.019,0,0,1-61-41.2,192.22,192.22,0,0,1-41.2-210.6,190.019,190.019,0,0,1,41.2-61A192.22,192.22,0,0,1,651.2,363a189.3,189.3,0,0,1,54.3,34.8l13-13a210.54,210.54,0,1,0,6.7,304l2.4-2.4-13.2-12.8c-.7.7-1.4,1.5-2.2,2.2" />
+                    <path class="b" d="M690.4,650.3c-.6.6-1.2,1.2-1.8,1.9a157.382,157.382,0,0,1-224.3-1.5c-.7-.7-1.4-1.5-2.1-2.2L448.6,661c.8.8,1.6,1.7,2.4,2.5a176.461,176.461,0,0,0,56.8,39.1,173.489,173.489,0,0,0,68.6,14.3h1.3a176.266,176.266,0,0,0,123.8-51.8c.7-.7,1.4-1.4,2-2.1Z" />
+                    <path class="b" d="M695.4,407.9a178.512,178.512,0,0,0-41.2-27.5,176.7,176.7,0,0,0-68.6-17.2v18.4a158.274,158.274,0,0,1,96.8,39.2Z" />
+                    <path class="a" d="M460.5,458.9h-8.6a10.029,10.029,0,0,1-10-10H423.5a28.445,28.445,0,0,0,28.4,28.4h.9l23,23a19.548,19.548,0,0,1-19.2,16.1H442.2a37.962,37.962,0,0,0-37.9,38V587l19.2,19.2v24.9h18.4V598.5l-19.2-19.2V554.4a19.611,19.611,0,0,1,19.5-19.6h14.4a37.982,37.982,0,0,0,37.9-36h0V493Z" />
+                    <path class="a" d="M701.5,525.7a5.087,5.087,0,0,1-2.3,4.3l-22.1-22.1L644.9,540,669,564.1l-25,24.8v19.2l-9.6,9.6v18.2a14.724,14.724,0,0,1-14.7,14.7,10.029,10.029,0,0,1-10-10V611.8a33.161,33.161,0,0,0-33.2-33.1H557.3a19.611,19.611,0,0,1-19.6-19.5v-9.6h0a29.213,29.213,0,0,1,29.1-29.2h32.6l28.3-28.3-31.3-31.3-23.1,17.3h-4.8a2.051,2.051,0,0,1-2.1-2.1V463.3a10.029,10.029,0,0,1,10-10H609l28.4-28.4-18.8-18.8H605.2a14.767,14.767,0,0,1-14.8-14.8H572a33.161,33.161,0,0,0,33.2,33.1h5.7l.4.4-10,10H576.4A28.445,28.445,0,0,0,548,463.2V476a20.528,20.528,0,0,0,20.5,20.5h11l15.2-11.4,7,7-10,10h-25a47.564,47.564,0,0,0-47.5,47.6h0v9.6a37.962,37.962,0,0,0,38,37.9h19.1a14.745,14.745,0,0,1,14.8,14.7v28.8a28.445,28.445,0,0,0,28.4,28.4A33.139,33.139,0,0,0,652.6,636V625.4l9.6-9.6V596.7L695,564.4,670.9,540l6.2-6.2,15.4,15.4H697a23.55,23.55,0,0,0,22.8-23.6H701.5Z" />
+                    <path class="a" d="M548.1,362.7a10.029,10.029,0,0,1-10,10h-9.6a28.445,28.445,0,0,0-28.4,28.4v9.6a10.029,10.029,0,0,1-10,10h-5.8L468,404.1l-13,13L476.9,439h13.4a28.445,28.445,0,0,0,28.4-28.4V401a10.029,10.029,0,0,1,10-10h9.6a28.445,28.445,0,0,0,28.4-28.4H548.1Z" />
+                </g>
+            </svg>
+
+            <form method="POST" action="">
+                <h3 style="font-size:1.5rem;">Gestión y alta de proyectos</h3>
+                <div class="group">
+                    <input type="email" id="mail" name="mail" required>
+                    <span class="highlight"></span>
+                    <span class="bar"></span>
+                    <label>Correo electrónico</label>
+                </div>
+                <div class="row">
+                    <div class="col-12 col-sm-12 col-md-12">
+                        <!-- 5 y 7
+                                    <div class="checkbox">
+                                        <input id="checkbox-rem" type="checkbox" />
+                                        <label for="checkbox-rem">Recuerdame!<span class="box"></span></label>
+                                    </div>
+                                    -->
+                        <div class="g-recaptcha" data-sitekey="6Ld071cmAAAAAAdegHtME4wNjTpyyyYi0Wty7NO9"></div>
+                    </div>
+                    <div class="col-12 col-sm-12 col-md-12">
+                        <button type="submit" class="button" id="login">Iniciar sesión</button>
+                    </div>
+                </div>
+            </form>
+            <form method="POST" action="">
+                <hr>
+                <div class="sign-up">
+                    ¿Eres parte de la organización?
+                    <button onclick="window.location='{{ route('proyectos.create') }}'" 
+                    class="microsoft" type="button">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 23 23">
+                            <path fill="#f3f3f3" d="M0 0h23v23H0z"></path>
+                            <path fill="#f35325" d="M1 1h10v10H1z"></path>
+                            <path fill="#81bc06" d="M12 1h10v10H12z"></path>
+                            <path fill="#05a6f0" d="M1 12h10v10H1z"></path>
+                            <path fill="#ffba08" d="M12 12h10v10H12z"></path>
+                        </svg>
+                        <span>Inicar sesión con Microsoft</span>
+                    </button>
+                    <style>
+                    .microsoft>span {
+                        font-family: 'CadizRegular';
+                    }
+
+                    .microsoft {
+                        border-radius: 0px;
+                        font-size: 16px;
+                        border: none;
+                        display: flex;
+                        align-items: center;
+                        padding: 10px;
+                        justify-content: space-between;
+                        box-shadow: 0 1px 5px rgba(51, 51, 51, 0.2)
+                    }
+
+                    .microsoft svg {
+                        width: 30px;
+                        height: 30px;
+                        color: white;
+                        margin-right: 10px;
+                    }
+                    </style>
+                </div>
+            </form>
+        </div>
+        <div class="col-0 col-sm-0 col-md-1 col-lg-3 col-xl-3 col-xxl-4">
+        </div>
+    </div>
+    <br>
+    <footer class="row" style="width: 100%; text-align: right; bottom: 0!important; position: absolute!important;">
+        <a href="" style="color: #000; font-size: 12px; line-height: 28px; white-space: nowrap; display: inline-block; margin-left: 8px; margin-right: 8px; text-decoration: none;">Términos y condiciones</a>
+    </footer>
+    <style type="text/css">
+    footer>a:hover {
+        text-decoration: underline !important;
+    }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ENjdO4Dr2bkBIFxQpeoTz1HIcje39Wm4jDKdf19U8gI4ddQ3GYNS7NTKfAdVQSZe" crossorigin="anonymous"></script>
+</body>
+
+</html>
