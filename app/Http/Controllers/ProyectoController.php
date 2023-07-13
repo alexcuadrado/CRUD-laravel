@@ -16,6 +16,8 @@ class ProyectoController extends Controller
     {
         $proyectos = Proyecto::all();
 
+        // $proyectos[0]['inicio_proyecto'] = date('d-m-Y', strtotime($proyectos[0]['inicio_proyecto']));
+        
         return view('lista-proyectos', compact('proyectos'));
     }
 
@@ -35,7 +37,31 @@ class ProyectoController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $numDepartamentos = Departamento::count();
+        $numEstados = Estado::count();
+
+        $validated = $request->validate([
+            'inicio_proyecto' => 'date|nullable',
+            'fin_proyecto' => 'date|nullable',
+            'codigo_sage' => 'max:255|nullable',
+            'departamento_id' =>'required|integer|between:0,' . $numDepartamentos,
+            'estado_id' => 'required|integer|between:1,' . $numEstados,
+            'gestor_proyecto' => 'max:255|nullable',
+            'nombre_cliente' => 'max:255|nullable',
+            'nif_cliente' => 'max:255|nullable',
+            'nombre_proyecto_cliente' => 'max:255|nullable',
+            'dni_titular' => 'max:255|nullable',
+            'nombre_titular' => 'max:255|nullable',
+            'instituto_titular' => 'max:255|nullable',
+            'servicio_titular' => 'max:255|nullable',
+            'descripcion_proyecto' => 'max:255|nullable'
+        ]);
+
+        
+
+        auth()->user()->proyecto()->create($validated);
+
+        return redirect('proyectos');
     }
 
     /**

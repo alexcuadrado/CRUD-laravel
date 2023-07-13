@@ -35,8 +35,9 @@ Route::group(['middleware' => ['MsGraphAuthenticated']], function(){
     //     return view('auth.proyectos');
     // });
     Route::get('/proyectos', [ProyectoController::class, 'index'])->name('proyectos.index');
-    Route::delete('/proyectos/{proyecto}/',[ProyectoController::class, 'destroy'])->name('proyectos.destroy');
     Route::get('/proyectos/crear', [ProyectoController::class, 'create'])->name('proyectos.create');
+    Route::post('/proyectos', [ProyectoController::class, 'store'])->name('proyectos.store');
+    Route::delete('/proyectos/{proyecto}/',[ProyectoController::class, 'destroy'])->name('proyectos.destroy');
     Route::get('logout', [AuthController::class, 'logout'])->name('logout');
 });
 

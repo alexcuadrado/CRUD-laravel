@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <title>Món Clínic Barcelona - Formulari</title>
@@ -7,21 +8,22 @@
     <link rel="stylesheet" href="/css/bootstrap-grid.min.css">
     <link rel="stylesheet" href="/css/crear-proyecto.css">
     <script>
-    function generarNombreProyecto() {
-        var departamento = document.getElementById("departament").value;
-        var fechaInicio = document.getElementById("data_inici").value.substring(0, 4);
-        var nom_client = document.getElementById("nom_client").value.toUpperCase();
-        var nom_client_projecte = document.getElementById("nom_client_projecte").value.toUpperCase();
+        function generarNombreProyecto() {
+            var departamento = document.getElementById("departament").value;
+            var fechaInicio = document.getElementById("data_inici").value.substring(0, 4);
+            var nom_client = document.getElementById("nom_client").value.toUpperCase();
+            var nom_client_projecte = document.getElementById("nom_client_projecte").value.toUpperCase();
 
-        var inicialesDepartamento = document.getElementById("departament").selectedOptions[0].dataset.iniciales.toUpperCase();
-        var nombreProyecto = inicialesDepartamento + fechaInicio + "-" + nom_client + "-" + nom_client_projecte;
+            var inicialesDepartamento = document.getElementById("departament").selectedOptions[0].dataset.iniciales.toUpperCase();
+            var nombreProyecto = inicialesDepartamento + fechaInicio + "-" + nom_client + "-" + nom_client_projecte;
 
-        document.getElementById("nombre_proyecto").value = nombreProyecto;
-    }
+            document.getElementById("nombre_proyecto").value = nombreProyecto;
+        }
     </script>
 </head>
+
 <body>
-    <div class="container survey row" style="">
+    <div class="survey row container" style="">
         <div class="col-0 col-sm-0 col-md-1 col-lg-1 col-xl-1 col-xxl-2">
         </div>
         <div class="col-12 col-sm-12 col-md-10 col-lg-10 col-xl-10 col-xxl-8 formulario">
@@ -34,26 +36,27 @@
                     <option data-content='<span class="flag-icon flag-icon-es"></span> Español'>a<span class="flag-icon flag-icon-es"></span> Español</option>
                     <option data-content='<span class="flag-icon flag-icon-cat"></span> Catalán'><span class="flag-icon flag-icon-cat"></span> Catalán</option>
                 </select> -->
-                <form>
+                <form method="POST" action="{{ route('proyectos.store') }}" enctype="multipart/form-data">
+                    @csrf
                     <fieldset>
                         <legend>Dades Món Clínic</legend>
                         <div class="row">
                             <div class="col-12 col-sm-6 col-md-6 col-lg-4 input__wrapper">
-                                <label for="data_inici">Data prevista inici projecte <span style="color:#ffa100">*</span></label>
-                                <input type="date" id="data_inici" name="data_inici">
+                                <label for="data_inici">Data prevista inici projecte<span style="color:#ffa100">*</span></label>
+                                <input type="date" id="data_inici" name="inicio_proyecto">
                             </div>
                             <div class="col-12 col-sm-6 col-md-6 col-lg-4 input__wrapper">
                                 <label for="data_fi">Data prevista fi del projecte</label>
-                                <input type="date" id="data_fi" name="data_fi">
+                                <input type="date" id="data_fi" name="fin_proyecto">
                             </div>
                             <div class="col-12 col-sm-12 col-md-12 col-lg-4 input__wrapper">
                                 <label for="codi_sage">Codi Sage del Projecte</label>
-                                <input type="text" id="codi_sage" name="codi_sage">
+                                <input type="text" id="codi_sage" name="codigo_sage">
                             </div>
                             <div class="col-12 col-sm-12 col-md-6 input__wrapper">
                                 <label for="departament">Departament del projecte<span style="color:#ffa100">*</span></label>
-                                <select id="departament" name="departament">
-                                    <option hidden selected>Seleccionar...</option>
+                                <select id="departament" name="departamento_id">
+                                    <option value="0" hidden selected>Seleccionar...</option>
                                     @foreach ($departamentos as $departamento)
                                         <option value="{{ $departamento['id'] }}" data-iniciales="{{ $departamento['iniciales'] }}">
                                             {{ $departamento['departamento'] }}
@@ -62,8 +65,8 @@
                                 </select>
                             </div>
                             <div class="col-12 col-sm-12 col-md-6 input__wrapper">
-                                <label for="statuts">Statuts del projecte</label>
-                                <select id="statuts" name="statuts">
+                                <label>Statuts del projecte</label>
+                                <select id="statuts" name="estado_id">
                                     @foreach ($estados as $estado)
                                         <option value="{{ $estado['id'] }}">{{ $estado['estado'] }}</option>
                                     @endforeach
@@ -71,13 +74,13 @@
                             </div>
                             <div class="col-12 col-sm-12 col-md-6 input__wrapper">
                                 <label for="persona_alta">Persona que dona alta</label>
-                                <input type="text" id="persona_alta" name="persona_alta">
+                                <input type="text" id="persona_alta">
                             </div>
                             <div class="col-12 col-sm-12 col-md-6 input__wrapper">
                                 <label for="gestor">Gestor del Projecte</label>
-                                <input type="text" id="gestor" name="gestor">
+                                <input type="text" id="gestor" name="gestor_proyecto">
                             </div>
-                            
+
                         </div>
                     </fieldset>
                     <fieldset>
@@ -85,15 +88,15 @@
                         <div class="row">
                             <div class="col-12 col-sm-6 col-md-4 input__wrapper">
                                 <label for="nom_client">Nom del client <span style="color:#ffa100">*</span></label>
-                                <input type="text" id="nom_client" name="nom_client">
+                                <input type="text" id="nom_client" name="nombre_cliente">
                             </div>
                             <div class="col-12 col-sm-6 col-md-3 input__wrapper">
                                 <label for="nif_client">NIF del client</label>
-                                <input type="text" id="nif_client" name="nif_client">
+                                <input type="text" id="nif_client" name="nif_cliente">
                             </div>
                             <div class="col-12 col-sm-12 col-md-5 input__wrapper">
                                 <label for="nom_client_projecte">Nom del projecte <span style="color:#ffa100">*</span></label>
-                                <input type="text" id="nom_client_projecte" name="nom_client_projecte">
+                                <input type="text" id="nom_client_projecte" name="nombre_proyecto_cliente">
                             </div>
                         </div>
                     </fieldset>
@@ -106,15 +109,15 @@
                             </div>
                             <div class="col-12 col-sm-6 col-md-6 col-lg-4 input__wrapper">
                                 <label for="nom_titular">Nom</label>
-                                <input type="text" id="nom_titular" name="nom_titular">
+                                <input type="text" id="nom_titular" name="nombre_titular">
                             </div>
                             <div class="col-12 col-sm-6 col-md-6 col-lg-3 input__wrapper">
                                 <label for="instituto">Instituto</label>
-                                <input type="text" id="instituto" name="instituto">
+                                <input type="text" id="instituto" name="instituto_titular">
                             </div>
                             <div class="col-12 col-sm-6 col-md-6 col-lg-3 input__wrapper">
                                 <label for="servicio">Servicio</label>
-                                <input type="text" id="servicio" name="servicio">
+                                <input type="text" id="servicio" name="servicio_titular">
                             </div>
                         </div>
                     </fieldset>
@@ -122,7 +125,7 @@
                         <legend>Proposta descripció de projecte</legend>
                         <div class="row">
                             <div class="col-10 input__wrapper">
-                                <input type="text" id="nombre_proyecto" name="nombre_proyecto">
+                                <input type="text" id="nombre_proyecto" name="descripcion_proyecto">
                             </div>
                             <div class="col-2 input__wrapper">
                                 <button type="button" class="button generate" onclick="generarNombreProyecto()">GENERAR</button>
@@ -134,11 +137,11 @@
                         <div class="row">
                             <div class="col-6 input__wrapper">
                                 <label for="link_presupost">Presupost</label>
-                                <input type="file" id="link_presupost" name="link_presupost">
+                                <input type="file" id="link_presupost">
                             </div>
                             <div class="col-6 input__wrapper">
                                 <label for="link_contracte">Contracte</label>
-                                <input type="file" id="link_contracte" name="link_contracte">
+                                <input type="file" id="link_contracte">
                             </div>
                         </div>
                     </fieldset>
@@ -147,7 +150,10 @@
                             <button type="submit" class="button send" id="enviar">ENVIAR</button>
                         </div>
                         <div class="col-3" style="padding-left: 0px;">
-                            <button type="cancel" class="button cancel" id="cancel">CANCELAR</button>
+                            <button type="button" onclick="window.location='{{ url('/proyectos') }}'"
+                            class="button cancel" id="cancel">
+                                CANCELAR
+                            </button>
                         </div>
                     </div>
                 </form>
@@ -156,6 +162,8 @@
         <div class="col-0 col-sm-0 col-md-1 col-lg-1 col-xl-1 col-xxl-2">
         </div>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ENjdO4Dr2bkBIFxQpeoTz1HIcje39Wm4jDKdf19U8gI4ddQ3GYNS7NTKfAdVQSZe" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-ENjdO4Dr2bkBIFxQpeoTz1HIcje39Wm4jDKdf19U8gI4ddQ3GYNS7NTKfAdVQSZe" crossorigin="anonymous"></script>
 </body>
+
 </html>

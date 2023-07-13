@@ -9,42 +9,35 @@
 </head>
 
 <body>
-    <button class="crear-proyecto-button"><a style="color: black" href="{{ route('proyectos.create') }}">Crear proyecto</a></button>
+    <button onclick="window.location='{{ route('proyectos.create') }}'"
+    class="crear-proyecto-button">
+        Crear proyecto
+    </button>
     <table border="1px">
+        <tr>
+            <th>ID</th>
+            <th>Data prevista d'inici del projecte</th>
+            <th>Data prevista de finalització del projecte</th>
+            <th>Codi Sage del Projecte</th>
+            <th>Departament del projecte</th>
+            <th>Estat del projecte</th>
+            <th>Persona que dóna d'alta</th>
+            <th>Gestor del Projecte</th>
+            <th>Nom del client</th>
+            <th>NIF del client</th>
+            <th>Nom del projecte</th>
+            <th>DNI</th>
+            <th>Nom</th>
+            <th>Institut</th>
+            <th>Servei</th>
+            <th>Descripció del projecte</th>
+            <th colspan="2"> Acciones </th>
+        </tr>
         @foreach ($proyectos as $key => $proyecto)
             <tr>
-                <th>ID</th>
-                <th>Data prevista d'inici del projecte</th>
-                <th>Data prevista de finalització del projecte</th>
-                <th>Codi Sage del Projecte</th>
-                <th>Departament del projecte</th>
-                <th>Estat del projecte</th>
-                <th>Persona que dóna d'alta</th>
-                <th>Gestor del Projecte</th>
-                <th>Nom del client</th>
-                <th>NIF del client</th>
-                <th>Nom del projecte</th>
-                <th>DNI</th>
-                <th>Nom</th>
-                <th>Institut</th>
-                <th>Servei</th>
-                <th>Descripció del projecte</th>
-                <th rowspan="2">
-                    <button style="border: none;" type="submit">✏️</button>
-                </th>
-                <th rowspan="2">
-                    <form action="{{ route('proyectos.destroy', $proyecto['id']) }}" method="POST">
-                        @csrf
-                        @method('DELETE')
-                        <button style="border: none;">🗑️</button>
-                    </form>
-                </th>
-            </tr>
-
-            <tr>
                 <td>{{ $proyecto['id'] }}</td>
-                <td>{{ $proyecto['inicio_proyecto'] }}</td>
-                <td>{{ $proyecto['fin_proyecto'] }}</td>
+                <td>{{ date('d-m-Y', strtotime($proyecto['inicio_proyecto'])) }}</td>
+                <td>{{ date('d-m-Y', strtotime($proyecto['fin_proyecto'])) }}</td>
                 <td>{{ $proyecto['codigo_sage'] }}</td>
                 <td>{{ $proyecto['departamento_id'] }}</td>
                 <td>{{ $proyecto['estado_id'] }}</td>
@@ -58,6 +51,17 @@
                 <td>{{ $proyecto['instituto_titular'] }}</td>
                 <td>{{ $proyecto['servicio_titular'] }}</td>
                 <td>{{ $proyecto['descripcion_proyecto'] }}</td>
+                <td>
+                    <button style="border: none;">✏️</button>
+                </td>
+                <td>
+                    <form action="{{ route('proyectos.destroy', $proyecto['id']) }}" method="POST">
+                        @csrf
+                        @method('DELETE')
+                        <button style="border: none;">🗑️</button>
+                    </form>
+                </td>
+                
             </tr>
         @endforeach
     </table>

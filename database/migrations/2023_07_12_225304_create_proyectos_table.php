@@ -16,21 +16,21 @@ return new class extends Migration
     {
         Schema::create('proyectos', function (Blueprint $table) {
             $table->id();
-            $table->date('inicio_proyecto');
-            $table->date('fin_proyecto');
-            $table->string('codigo_sage');
-            $table->foreignIdFor(Departamento::class);
-            $table->foreignIdFor(Estado::class);
+            $table->date('inicio_proyecto')->nullable();
+            $table->date('fin_proyecto')->nullable();
+            $table->string('codigo_sage')->nullable();
+            $table->foreignIdFor(Departamento::class)->nullable();
+            $table->foreignIdFor(Estado::class)->nullable();
             $table->foreignIdFor(User::class)->default(auth()->id());
-            $table->string('gestor_proyecto');
-            $table->string('nombre_cliente');
-            $table->string('nif_cliente');
-            $table->string('nombre_proyecto_cliente');
-            $table->string('dni_titular');
-            $table->string('nombre_titular');
-            $table->string('instituto_titular');
-            $table->string('servicio_titular');
-            $table->string('descripcion_proyecto');
+            $table->string('gestor_proyecto')->nullable();
+            $table->string('nombre_cliente')->nullable();
+            $table->string('nif_cliente')->nullable();
+            $table->string('nombre_proyecto_cliente')->nullable();
+            $table->string('dni_titular')->nullable();
+            $table->string('nombre_titular')->nullable();
+            $table->string('instituto_titular')->nullable();
+            $table->string('servicio_titular')->nullable();
+            $table->string('descripcion_proyecto')->nullable();
             $table->timestamps();
         });
     }
