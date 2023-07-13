@@ -9,8 +9,7 @@
 </head>
 
 <body>
-    <a href="{{ route('proyectos.create') }}">Crear proyecto</a>
-    <button class="crear-proyecto-button"></button>
+    <button class="crear-proyecto-button"><a style="color: black" href="{{ route('proyectos.create') }}">Crear proyecto</a></button>
     <table border="1px">
         @foreach ($proyectos as $key => $proyecto)
             <tr>

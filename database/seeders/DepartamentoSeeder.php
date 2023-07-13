@@ -18,25 +18,26 @@ class DepartamentoSeeder extends Seeder
         Departamento::truncate();
 
         $departamentos = [
-            "CRO",
-            "CoreLab",
-            "Recerca",
-            "AulaClínic",
-            "Eixampleclinic",
-            "Netflix Academy",
-            "Donacions",
-            "Mecenatge",
-            "Patrocini",
-            "Convocatòries i Projectes",
-            "Consultoria",
-            "Emprenodoria",
-            "Projectes socials",
-            "Estructura"
+            ["CRO", "CRO"],
+            ["CoreLab", "CLB"],
+            ["Recerca", "REC"],
+            ["AulaClínic", "ALC"],
+            ["Eixampleclinic", "EXC"],
+            ["Netflix Academy", "NFA"],
+            ["Donacions", "DON"],
+            ["Mecenatge", "MEC"],
+            ["Patrocini", "PAT"],
+            ["Convocatòries i Projectes", "CIP"],
+            ["Consultoria", "CON"],
+            ["Emprenodoria", "EMP"],
+            ["Projectes socials", "PJS"],
+            ["Estructura", "EST"]
         ];
 
         foreach ($departamentos as $departamento) {
             DB::table('departamentos')->insert([
-                'departamento' => $departamento
+                'departamento' => $departamento[0],
+                'iniciales' => $departamento[1]
             ]);
         }
     }

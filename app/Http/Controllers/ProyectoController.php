@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Departamento;
+use App\Models\Estado;
 use App\Models\Proyecto;
 use Illuminate\Http\Request;
 
@@ -22,7 +24,10 @@ class ProyectoController extends Controller
      */
     public function create()
     {
-        return view('crear-proyecto');
+        $departamentos = Departamento::all('id','departamento', 'iniciales');
+        $estados = Estado::all('id','estado');
+
+        return view('crear-proyecto', compact('estados'), compact('departamentos'));
     }
 
     /**
