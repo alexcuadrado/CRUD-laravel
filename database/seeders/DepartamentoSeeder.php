@@ -37,7 +37,9 @@ class DepartamentoSeeder extends Seeder
         foreach ($departamentos as $departamento) {
             DB::table('departamentos')->insert([
                 'departamento' => $departamento[0],
-                'iniciales' => $departamento[1]
+                'iniciales' => $departamento[1],
+                'created_at' => now(),
+                'updated_at' => now()
             ]);
         }
     }

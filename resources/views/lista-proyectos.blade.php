@@ -39,9 +39,9 @@
                 <td>{{ date('d-m-Y', strtotime($proyecto['inicio_proyecto'])) }}</td>
                 <td>{{ date('d-m-Y', strtotime($proyecto['fin_proyecto'])) }}</td>
                 <td>{{ $proyecto['codigo_sage'] }}</td>
-                <td>{{ $proyecto['departamento_id'] }}</td>
-                <td>{{ $proyecto['estado_id'] }}</td>
-                <td>{{ $proyecto['user_id'] }}</td>
+                <td>{{ $proyecto['departamento']['departamento'] ?? $proyecto['departamento'] }}</td>
+                <td>{{ $proyecto['estado']['estado'] ?? $proyecto['estado'] }}</td>
+                <td>{{ $proyecto['user']['name'] }}</td>
                 <td>{{ $proyecto['gestor_proyecto'] }}</td>
                 <td>{{ $proyecto['nombre_cliente'] }}</td>
                 <td>{{ $proyecto['nif_cliente'] }}</td>

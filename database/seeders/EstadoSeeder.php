@@ -26,7 +26,9 @@ class EstadoSeeder extends Seeder
 
         foreach ($estados as $estado) {
             DB::table('estados')->insert([
-                'estado' => $estado
+                'estado' => $estado,
+                'created_at' => now(),
+                'updated_at' => now()
             ]);
         }
     }

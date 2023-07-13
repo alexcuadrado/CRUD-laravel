@@ -2,8 +2,11 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Models\User;
+use App\Models\Estado;
+use App\Models\Departamento;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Proyecto extends Model
 {
@@ -29,5 +32,13 @@ class Proyecto extends Model
 
     public function user() {
         return $this->belongsTo(User::class);
+    }
+
+    public function departamento() {
+        return $this->belongsTo(Departamento::class);
+    }
+
+    public function estado() {
+        return $this->belongsTo(Estado::class);
     }
 }

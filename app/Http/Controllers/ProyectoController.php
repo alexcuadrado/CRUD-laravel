@@ -14,7 +14,8 @@ class ProyectoController extends Controller
      */
     public function index()
     {
-        $proyectos = Proyecto::all();
+        // $proyectos = Proyecto::all();
+        $proyectos = Proyecto::with(['departamento', 'estado'])->get();
 
         // $proyectos[0]['inicio_proyecto'] = date('d-m-Y', strtotime($proyectos[0]['inicio_proyecto']));
         
@@ -57,6 +58,9 @@ class ProyectoController extends Controller
             'descripcion_proyecto' => 'max:255|nullable'
         ]);
 
+        if ($validated['departamento_id'] == 0) {
+            $validated['departamento_id'] = null;
+        }
         
 
         auth()->user()->proyecto()->create($validated);
