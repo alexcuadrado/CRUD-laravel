@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\ProyectoController;
 use GuzzleHttp\Middleware;
 
 /*
@@ -30,9 +31,12 @@ Route::group(['middleware' => ['guest']], function(){
 });
 
 Route::group(['middleware' => ['MsGraphAuthenticated']], function(){
-    Route::get('proyectos', function () {
-        return view('auth.proyectos');
-    });
+    // Route::get('/proyectos', function () {
+    //     return view('auth.proyectos');
+    // });
+    Route::get('/proyectos', [ProyectoController::class, 'index'])->name('proyectos.index');
+    Route::delete('/proyectos/{proyecto}/',[ProyectoController::class, 'destroy'])->name('proyectos.destroy');
+    Route::get('/proyectos/crear', [ProyectoController::class, 'create'])->name('proyectos.create');
     Route::get('logout', [AuthController::class, 'logout'])->name('logout');
 });
 
