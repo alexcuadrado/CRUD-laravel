@@ -31,9 +31,6 @@ Route::group(['middleware' => ['guest']], function(){
 });
 
 Route::group(['middleware' => ['MsGraphAuthenticated']], function(){
-    // Route::get('/proyectos', function () {
-    //     return view('auth.proyectos');
-    // });
     Route::get('/proyectos', [ProyectoController::class, 'index'])->name('proyectos.index');
     Route::get('/proyectos/crear', [ProyectoController::class, 'create'])->name('proyectos.create');
     Route::post('/proyectos', [ProyectoController::class, 'store'])->name('proyectos.store');

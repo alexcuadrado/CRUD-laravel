@@ -1,11 +1,11 @@
 @font-face {
     font-family: 'CadizRegular';
-    src: url('/font/Cadiz-Regular.eot');
+    src: url('../font/Cadiz-Regular.eot');
     src: local('Cadiz'), local('Cadiz-Regular'),
-        url('/font/Cadiz-Regular.eot?#iefix') format('embedded-opentype'),
-        url('/font/Cadiz-Regular.woff2') format('woff2'),
-        url('/font/Cadiz-Regular.woff') format('woff'),
-        url('/font/Cadiz-Regular.ttf') format('truetype');
+        url('../font/Cadiz-Regular.eot?#iefix') format('embedded-opentype'),
+        url('../font/Cadiz-Regular.woff2') format('woff2'),
+        url('../font/Cadiz-Regular.woff') format('woff'),
+        url('../font/Cadiz-Regular.ttf') format('truetype');
     font-weight: normal;
     font-style: normal;
 }
@@ -31,7 +31,7 @@ body {
     font-weight: 400;
     font-style: normal;
     background-color: white;
-    background-image: url("/img/Mon-Clinic-Texturas-4.jpg");
+    background-image: url("../img/Mon-Clinic-Texturas-4.jpg");
     background-position: center;
     background-repeat: repeat;
     background-size: cover;
