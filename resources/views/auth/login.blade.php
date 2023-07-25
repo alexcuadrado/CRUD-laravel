@@ -75,7 +75,7 @@
                 <hr>
                 <div class="sign-up">
                     ¿Eres parte de la organización?
-                    <button onclick="window.location='{{ route('proyectos.create') }}'" 
+                    <button onclick="window.location='{{ route('connect') }}'"
                     class="microsoft" type="button">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 23 23">
                             <path fill="#f3f3f3" d="M0 0h23v23H0z"></path>

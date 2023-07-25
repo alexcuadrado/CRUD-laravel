@@ -37,4 +37,3 @@ Route::group(['middleware' => ['MsGraphAuthenticated']], function(){
     Route::delete('/proyectos/{proyecto}/',[ProyectoController::class, 'destroy'])->name('proyectos.destroy');
     Route::get('logout', [AuthController::class, 'logout'])->name('logout');
 });
-
