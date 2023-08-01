@@ -30,7 +30,9 @@ class ProyectoController extends Controller
         $departamentos = Departamento::all('id','departamento', 'iniciales');
         $estados = Estado::all('id','estado');
 
-        return view('crear-proyecto', compact('estados'), compact('departamentos'));
+        $data = ['estados' => $estados, 'departamentos'=> $departamentos];
+
+        return view('crear-proyecto', compact('data'));
     }
 
     /**
@@ -79,17 +81,50 @@ class ProyectoController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Proyecto $proyecto)
     {
-        //
+        $departamentos = Departamento::all('id','departamento', 'iniciales');
+        $estados = Estado::all('id','estado');
+
+        $proyecto = Proyecto::with('user')->where('id', $proyecto->id)->firstorfail();
+
+        $data = ['estados' => $estados, 'departamentos'=> $departamentos, 'proyecto' => $proyecto];
+        // return view('editar-proyecto', [compact('estados'), compact('departamentos'), compact('proyecto')]);
+        return view('editar-proyecto', compact('data'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Proyecto $proyecto)
     {
-        //
+        $numDepartamentos = Departamento::count();
+        $numEstados = Estado::count();
+
+        $validated = $request->validate([
+            'inicio_proyecto' => 'date|nullable',
+            'fin_proyecto' => 'date|nullable',
+            'codigo_sage' => 'max:255|nullable',
+            'departamento_id' =>'required|integer|between:0,' . $numDepartamentos,
+            'estado_id' => 'required|integer|between:1,' . $numEstados,
+            'gestor_proyecto' => 'max:255|nullable',
+            'nombre_cliente' => 'max:255|nullable',
+            'nif_cliente' => 'max:255|nullable',
+            'nombre_proyecto_cliente' => 'max:255|nullable',
+            'dni_titular' => 'max:255|nullable',
+            'nombre_titular' => 'max:255|nullable',
+            'instituto_titular' => 'max:255|nullable',
+            'servicio_titular' => 'max:255|nullable',
+            'descripcion_proyecto' => 'max:255|nullable'
+        ]);
+
+        if ($validated['departamento_id'] == 0) {
+            $validated['departamento_id'] = null;
+        }
+
+        $proyecto->update($validated);
+
+        return redirect('proyectos');
     }
 
     /**

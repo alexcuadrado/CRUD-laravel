@@ -52,13 +52,15 @@
                 <td>{{ $proyecto['servicio_titular'] }}</td>
                 <td>{{ $proyecto['descripcion_proyecto'] }}</td>
                 <td>
-                    <button style="border: none;">✏️</button>
+                    <a href="{{ route('proyectos.edit', $proyecto->id) }}">
+                        ✏️
+                    </a>
                 </td>
                 <td>
-                    <form action="{{ route('proyectos.destroy', $proyecto['id']) }}" method="POST">
+                    <form action="{{ route('proyectos.destroy', $proyecto->id) }}" method="POST">
                         @csrf
                         @method('DELETE')
-                        <button style="border: none;">🗑️</button>
+                        <button style="border: none; background: none;">🗑️</button>
                     </form>
                 </td>
                 

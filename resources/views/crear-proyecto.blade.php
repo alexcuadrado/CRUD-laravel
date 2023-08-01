@@ -32,10 +32,6 @@
                     <h1 style="font-size:1.5rem;">DONAR D'ALTA UN PROJECTE</h2>
                 </div>
                 <span class="flag-icon flag-icon-es"></span>
-                <!-- <select class="selectpicker" data-width="fit">
-                    <option data-content='<span class="flag-icon flag-icon-es"></span> Español'>a<span class="flag-icon flag-icon-es"></span> Español</option>
-                    <option data-content='<span class="flag-icon flag-icon-cat"></span> Catalán'><span class="flag-icon flag-icon-cat"></span> Catalán</option>
-                </select> -->
                 <form method="POST" action="{{ route('proyectos.store') }}" enctype="multipart/form-data">
                     @csrf
                     <fieldset>
@@ -57,7 +53,7 @@
                                 <label for="departament">Departament del projecte<span style="color:#ffa100">*</span></label>
                                 <select id="departament" name="departamento_id">
                                     <option value="0" hidden selected>Seleccionar...</option>
-                                    @foreach ($departamentos as $departamento)
+                                    @foreach ($data['departamentos'] as $departamento)
                                         <option value="{{ $departamento['id'] }}" data-iniciales="{{ $departamento['iniciales'] }}">
                                             {{ $departamento['departamento'] }}
                                         </option>
@@ -67,14 +63,14 @@
                             <div class="col-12 col-sm-12 col-md-6 input__wrapper">
                                 <label>Statuts del projecte</label>
                                 <select id="statuts" name="estado_id">
-                                    @foreach ($estados as $estado)
+                                    @foreach ($data['estados'] as $estado)
                                         <option value="{{ $estado['id'] }}">{{ $estado['estado'] }}</option>
                                     @endforeach
                                 </select>
                             </div>
                             <div class="col-12 col-sm-12 col-md-6 input__wrapper">
                                 <label for="persona_alta">Persona que dona alta</label>
-                                <input type="text" id="persona_alta">
+                                <input disabled type="text" id="persona_alta" value="{{ auth()->user()->name }}">
                             </div>
                             <div class="col-12 col-sm-12 col-md-6 input__wrapper">
                                 <label for="gestor">Gestor del Projecte</label>
