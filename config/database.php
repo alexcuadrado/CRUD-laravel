@@ -93,6 +93,21 @@ return [
             // 'trust_server_certificate' => env('DB_TRUST_SERVER_CERTIFICATE', 'false'),
         ],
 
+        'sqlsrv_sage' => [
+            'driver' => 'sqlsrv',
+            'host' => '213.27.250.77',
+            'port' => '1433',
+            'database' => 'sage',
+            'username' => 'carlos',
+            'password' => 'Hsnte276*74',
+            'charset' => 'utf8',
+            'collation' => 'utf8_unicode_ci',
+            'prefix' => '',
+            'prefix_indexes' => true,
+            // 'encrypt' => env('DB_ENCRYPT', 'yes'),
+            'trust_server_certificate' => 'true',
+        ],
+
     ],
 
     /*
