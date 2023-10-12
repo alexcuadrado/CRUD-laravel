@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\MovimientoController;
 use App\Http\Controllers\ProyectoController;
 use GuzzleHttp\Middleware;
 
@@ -38,4 +39,9 @@ Route::group(['middleware' => ['MsGraphAuthenticated']], function(){
     Route::put('/proyectos/{proyecto}', [ProyectoController::class, 'update'])->name('proyectos.update');
     Route::delete('/proyectos/{proyecto}/', [ProyectoController::class, 'destroy'])->name('proyectos.destroy');
     Route::get('logout', [AuthController::class, 'logout'])->name('logout');
+});
+
+//Route for show of MovimientoController with MsGraphAuthenticated middleware
+Route::group(['middleware' => ['MsGraphAuthenticated']], function(){
+    Route::get('/movimientos/{proyecto}', [MovimientoController::class, 'show'])->name('movimientos.show');
 });
