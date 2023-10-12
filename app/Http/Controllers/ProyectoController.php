@@ -14,10 +14,7 @@ class ProyectoController extends Controller
      */
     public function index()
     {
-        // $proyectos = Proyecto::all();
         $proyectos = Proyecto::with(['departamento', 'estado'])->get();
-
-        // $proyectos[0]['inicio_proyecto'] = date('d-m-Y', strtotime($proyectos[0]['inicio_proyecto']));
         
         return view('lista-proyectos', compact('proyectos'));
     }
@@ -89,7 +86,7 @@ class ProyectoController extends Controller
         $proyecto = Proyecto::with('user')->where('id', $proyecto->id)->firstorfail();
 
         $data = ['estados' => $estados, 'departamentos'=> $departamentos, 'proyecto' => $proyecto];
-        // return view('editar-proyecto', [compact('estados'), compact('departamentos'), compact('proyecto')]);
+        
         return view('editar-proyecto', compact('data'));
     }
 

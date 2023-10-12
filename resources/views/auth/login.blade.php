@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-{{-- route('connect') --}}
+
 <head>
     <meta charset="UTF-8">
     <title>Món Clínic Barcelona - Login</title>
@@ -58,12 +58,6 @@
                 </div>
                 <div class="row">
                     <div class="col-12 col-sm-12 col-md-12">
-                        <!-- 5 y 7
-                                    <div class="checkbox">
-                                        <input id="checkbox-rem" type="checkbox" />
-                                        <label for="checkbox-rem">Recuerdame!<span class="box"></span></label>
-                                    </div>
-                                    -->
                         <div class="g-recaptcha" data-sitekey="6Ld071cmAAAAAAdegHtME4wNjTpyyyYi0Wty7NO9"></div>
                     </div>
                     <div class="col-12 col-sm-12 col-md-12">

@@ -17,14 +17,7 @@ use GuzzleHttp\Middleware;
 |
 */
 
-// Route::get('/home', function () {
-//     return view('home');
-// });
-
 Route::redirect('/', 'login');
-// Route::get('home', function () {
-//     return view('welcome');
-// });
 
 Route::group(['middleware' => ['guest']], function(){
     Route::get('login', [AuthController::class, 'login'])->name('login');
