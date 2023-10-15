@@ -95,11 +95,11 @@ return [
 
         'sqlsrv_sage' => [
             'driver' => 'sqlsrv',
-            'host' => '213.27.250.77',
-            'port' => '1433',
-            'database' => 'sage',
-            'username' => 'carlos',
-            'password' => 'Hsnte276*74',
+            'host' => env('DB_SQLSRV_HOST', 'localhost'),
+            'port' => env('DB_SQLSRV_PORT', '1433'),
+            'database' => env('DB_SQLSRV_DATABASE', 'sage'),
+            'username' => env('DB_SQLSRV_USERNAME', ''),
+            'password' => env('DB_SQLSRV_PASSWORD', ''),
             'charset' => 'utf8',
             'collation' => 'utf8_unicode_ci',
             'prefix' => '',
