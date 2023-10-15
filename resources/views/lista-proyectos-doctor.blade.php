@@ -28,11 +28,13 @@ if ($conn === false) {
     die(print_r(sqlsrv_errors(), true));
 }
 
+$userEmail = auth()->user()->email;
+
 $sql = "SELECT * FROM VIS_MC_Proyectos_ED WHERE CodigoEmpresa = '1' AND (
-          (ED_TipoProyecto = 'Secundario' AND ED_Propietario_DNI = '35015330S') OR
+          (ED_TipoProyecto = 'Secundario' AND ED_Propietario_Mail1 = 'montagud@clinic.cat') OR
           (ED_TipoProyecto = 'Primario' AND ED_ProyectoSecundario IN (
             SELECT CodigoProyecto FROM VIS_MC_Proyectos_ED
-            WHERE CodigoEmpresa = '1' AND ED_TipoProyecto = 'Secundario' AND ED_Propietario_DNI = '35015330S'
+            WHERE CodigoEmpresa = '1' AND ED_TipoProyecto = 'Secundario' AND ED_Propietario_Mail1 = 'montagud@clinic.cat'
           ))
         ) ORDER BY ED_TipoProyecto DESC";
 $stmt = sqlsrv_query($conn, $sql);
