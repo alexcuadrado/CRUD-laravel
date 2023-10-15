@@ -1,0 +1,195 @@
+@font-face {
+    font-family: 'Cadiz';
+    src: url('../font/Araboto Normal 400.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+:root {
+    --backgroundColor: #fff;
+    /*--primaryColor: #03a9f4;
+  --accent2Color: #8bc34a;*/
+    --primaryColor: #184887;
+    --primaryShadowColor: #88D2E4;
+    --accent2Color: #184887;
+    --grayColor: #999;
+}
+
+
+html,
+body {
+    height: 100dvh;
+    width: 100%;
+    margin: 0;
+    font-family: 'Cadiz';
+    font-weight: 400;
+    font-style: normal;
+    background-color: #f5f5f5;
+    background-image: url("../img/Mon-Clinic-Texturas-4.jpg");
+    background-position: center;
+    background-repeat: repeat;
+    background-size: cover;
+    position: relative;
+}
+
+
+
+div.container.survey {
+    min-height: 100vh;
+    min-width: 100%;
+    margin: 0;
+    padding: 0;
+    padding-top: 3%;
+    padding-bottom: 2%;
+}
+
+
+@media (max-width: 767px) {
+
+    html,
+    body {
+        background-image: none;
+    }
+
+    div.container.survey {
+        padding: 0;
+    }
+
+    .formulario {
+        margin: 0px;
+        padding: 0px;
+    }
+}
+
+
+button.button {
+    outline: none;
+    width: 100%;
+    text-align: center;
+    display: inline-block;
+    border: none;
+    padding-top: 20px;
+    padding-right: 0px;
+    padding-bottom: 20px;
+    padding-left: 0px;
+    cursor: pointer;
+    border-radius: 0px;
+    color: var(--backgroundColor);
+    position: relative;
+    top: 0;
+    transition: 0.2s ease;
+    font-family: 'Cadiz';
+    font-size: 16px;
+    margin-top: 20px;
+}
+
+button.button.send {
+    background: var(--primaryColor);
+}
+
+button.button.cancel {
+    background: #d43f3a;
+}
+
+button.button.generate {
+    margin-top: 0px;
+    background: #ffa100;
+    height: 100%;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+
+
+.inputs-selects.inputs.input__wrapper: last-child {
+    margin: 0;
+}
+
+.input__wrapper {
+    margin-bottom: 15px;
+    margin-top: 7px;
+}
+
+.label-form {
+    font-weight: 500;
+    display: block;
+    margin-bottom: 5px;
+}
+
+select {
+    height: 50px;
+    font-size: 16px;
+    border: 2px solid #333;
+    width: 100%;
+    padding: 12px;
+    border-radius: 0px;
+    color: #111;
+    background: #fff;
+}
+
+select: focus {
+    outline: none;
+    border-color: #88D2E4;
+}
+
+select: disabled {
+    cursor: not-allowed;
+    background: #f2f2f2;
+    opacity: 0.6;
+}
+
+select {
+    height: 45 px;
+    padding: 8 px 12 px;
+    cursor: pointer;
+}
+
+select option {
+    font-weight: 300;
+}
+
+
+input {
+    font-size: 16px;
+    border: 2px solid #333;
+    padding-top: 12px;
+    padding-right: 0px;
+    padding-bottom: 12px;
+    padding-left: 12px;
+    border-radius: 0px;
+    color: #111;
+    background: #fff;
+    width: calc(100% - 12px);
+}
+
+input:focus {
+    outline: none;
+    border-color: #88D2E4;
+}
+
+input:disabled {
+    cursor: not-allowed;
+    background: #f2f2f2;
+    opacity: 0.6;
+}
+
+
+.flag-icon {
+    position: relative;
+    display: inline-block;
+    width: 1.33333333em;
+    line-height: 1em;
+}
+.flag-icon {
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: 50%;
+}
+
+
+.flag-icon-es {
+    background-image: url("../img/flags/es.svg");
+}
+.flag-icon-cat {
+    background-image: url("./img/flags/cat.svg");
+}

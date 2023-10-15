@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Proyecto;
 use App\Models\Movimiento;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class MovimientoController extends Controller
 {
@@ -35,16 +36,29 @@ class MovimientoController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Proyecto $proyecto)
+    public function show(string $id)
     {
-        $codigo_sage = $proyecto->codigo_sage;
-        return view('cuenta-resultados', compact('codigo_sage'));
-        // $data = $movimiento::where('CodigoEmpresa', '1')
-        //     ->orderBy('AnaCodigoCuenta', 'desc')
-        //     ->orderBy('FechaAsiento', 'desc')
-        //     ->get();
+        // TODO Reemplazar 'montagud@clinic.cat' por $userEmail
+        $userEmail = auth()->user()->email;
 
-        // return view('cuenta-resultados', compact('data'));
+        $result = DB::connection('sqlsrv_sage')->select( "SELECT CodigoProyecto FROM VIS_MC_Proyectos_ED WHERE CodigoEmpresa = '1' AND (
+            (ED_TipoProyecto = 'Secundario' AND ED_Propietario_Mail1 = 'montagud@clinic.cat') OR
+            (ED_TipoProyecto = 'Primario' AND ED_ProyectoSecundario IN (
+              SELECT CodigoProyecto FROM VIS_MC_Proyectos_ED
+              WHERE CodigoEmpresa = '1' AND ED_TipoProyecto = 'Secundario' AND ED_Propietario_Mail1 = 'montagud@clinic.cat'
+            ))
+          ) ORDER BY ED_TipoProyecto DESC");
+        $hasPermission = false;
+        foreach ($result as $proyecto) {
+            if ($proyecto->CodigoProyecto == $id) {
+                $hasPermission = true;
+            }
+        }
+        
+        if ($hasPermission) {
+            return view('cuenta-resultados', ['valor' => $id]);
+        }
+        return redirect()->back()->with('error', 'No tienes permisos para acceder a este proyecto');
     }
 
     /**

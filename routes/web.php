@@ -36,6 +36,8 @@ Route::group(['middleware' => ['MsGraphAuthenticated']], function(){
 
 //Route for show of MovimientoController with MsGraphAuthenticated middleware
 Route::group(['middleware' => ['MsGraphAuthenticated']], function(){
+    // Route::get('/movimientos/{proyecto}', [MovimientoController::class, 'show'])->name('movimientos.show');
+    // get for route /movimientos/{proyecto} call MovimientoController@show with parameter id
     Route::get('/movimientos/{proyecto}', [MovimientoController::class, 'show'])->name('movimientos.show');
 });
 

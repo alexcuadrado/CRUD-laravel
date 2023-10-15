@@ -27,7 +27,7 @@ $conn = sqlsrv_connect($serverName, $connectionOptions);
 if ($conn === false) {
     die(print_r(sqlsrv_errors(), true));
 }
-
+// TODO Reemplazar 'montagud@clinic.cat' por $userEmail
 $userEmail = auth()->user()->email;
 
 $sql = "SELECT * FROM VIS_MC_Proyectos_ED WHERE CodigoEmpresa = '1' AND (
@@ -160,7 +160,8 @@ sqlsrv_close($conn);
                         </div>
                         <?php foreach ($proyectoSecundario['primarios'] as $proyectoPrimarioId => $proyectoPrimario) : ?>
                         <div class="col-4" style="padding: 7.5px; cursor: pointer;"
-                            onclick="location.href='https://nervous-jang.46-226-45-211.plesk.page/cuentas/consultas/presupuesto/?id=<?php echo $proyectoPrimarioId; ?>';">
+                            onclick="location.href='{{ route('movimientos.show', $proyectoPrimarioId) }}';"
+                        >
                             <div class="project-box" style="background-color: #DBF6FD; border-radius: 30px;padding: 16px;">
                                 <div class="project-box-header">
                                 </div>
