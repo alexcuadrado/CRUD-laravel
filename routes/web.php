@@ -38,3 +38,8 @@ Route::group(['middleware' => ['MsGraphAuthenticated']], function(){
 Route::group(['middleware' => ['MsGraphAuthenticated']], function(){
     Route::get('/movimientos/{proyecto}', [MovimientoController::class, 'show'])->name('movimientos.show');
 });
+
+// on route /proyectos/lista return  view lista-proyectos-doctor.blade.php
+Route::get('/proyectos/lista', function () {
+    return view('lista-proyectos-doctor');
+});
